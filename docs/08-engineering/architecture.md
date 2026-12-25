@@ -185,7 +185,7 @@ migration runner; the schema is already portable SQL and the query layer is smal
 
 ## Testing
 
-142 automated checks: unit tests for the pure logic (IST day boundaries, shift slots, vital
+151 automated checks: unit tests for the pure logic (IST day boundaries, shift slots, vital
 thresholds, the verified-care-day definition, display formatting), integration tests
 against the real API and a throwaway database, and 30 Playwright journeys across a mobile
 and a desktop viewport — plus `npm run audit:a11y`, which drives seven signed-in pages and

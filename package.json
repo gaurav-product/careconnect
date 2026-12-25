@@ -13,6 +13,8 @@
     "dev:web": "vite",
     "seed": "tsx scripts/seed.ts",
     "build": "vite build && tsc -p tsconfig.server.json",
+    "build:demo": "vite build --mode demo",
+    "preview:demo": "vite preview --mode demo --outDir ../../dist/demo --port 4174 --strictPort",
     "start": "NODE_ENV=production tsx app/server/index.ts",
     "test": "vitest run",
     "test:watch": "vitest",

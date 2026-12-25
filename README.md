@@ -11,7 +11,7 @@ survives them leaving.
 **No users yet · Two hypotheses unvalidated · Nothing here claims traction**
 
 `React 19` · `TypeScript` · `Express 5` · `SQLite` · `Tailwind` · `Vitest` · `Playwright`
-· **142 automated checks** · **0 accessibility issues**
+· **151 automated checks** · **0 accessibility issues**
 
 [Case study](docs/09-portfolio/case-study.md) · [Decision log](docs/05-decisions/decision-log.md) ·
 [What's validated](docs/07-validation/validation-plan.md) · [Run it locally](#run-it-locally)
@@ -204,6 +204,13 @@ npm run seed        # a fictional 9-day episode with an attendant replacement
 npm run dev         # API on :4000, web on http://localhost:5173
 ```
 
+**Live demo, no install:** the GitHub Pages build runs CareConnect's own routes inside your browser,
+on SQLite compiled to WebAssembly ([sql.js](https://github.com/sql-js/sql.js)). It opens on the seeded,
+fictional episode; anything you enter is kept only in that browser, and **Reset demo** starts again.
+No server, no accounts, nothing sent anywhere. Three server modules are swapped for browser versions
+in [`app/demo/`](app/demo); every route, service and the seed are the same code the server runs.
+Address once GitHub Pages is on: https://gaurav-product.github.io/careconnect/
+
 **Every command:**
 
 | | |
@@ -214,12 +221,15 @@ npm run dev         # API on :4000, web on http://localhost:5173
 | `npm run dev` | Dev servers — API on :4000, web on :5173 |
 | `npm run build` | Client bundle + server type check |
 | `npm start` | Production — one process on :4000 |
-| `npm test` | 70 unit and integration tests |
+| `npm test` | 79 unit and integration tests |
 | `npm run test:e2e` | 72 end-to-end journeys (needs `CHROMIUM_PATH` if Chromium is preinstalled) |
 | `npm run audit:a11y` | Accessibility sweep against the running app |
 | `npm run audit:consistency` | Documentation consistency audit |
 | `npm run shots` | Regenerate all 18 screenshots from the running app |
 | **`npm run verify`** | **All of the above checks, in order** |
+| `npm run build:demo` | The live demo: the whole app in the browser, for GitHub Pages (`dist/demo`) |
+| `npm run preview:demo` | Serve that build at http://127.0.0.1:4174/careconnect/ |
+| `npx playwright test -c playwright.demo.config.ts` | Build the demo and walk the family and attendant journeys in it |
 
 Open **http://localhost:5173** and use the demo buttons on the sign-in screen, or:
 
@@ -247,8 +257,8 @@ Documented care days moves · a correction appears in the revision history
 ```
 
 ```bash
-npm test                                            # 65 unit + integration tests
-CHROMIUM_PATH=$(which chromium) npm run test:e2e    # 30 journeys, mobile + desktop
+npm test                                            # 79 unit + integration tests
+CHROMIUM_PATH=$(which chromium) npm run test:e2e    # 72 journeys, phone + tablet + desktop
 CHROMIUM_PATH=$(which chromium) npm run audit:a11y  # accessibility sweep
 npm run build && npm start                          # production: one process on :4000
 RESET=1 npm run seed                                # rebuild the demo data

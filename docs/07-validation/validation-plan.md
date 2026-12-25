@@ -368,7 +368,7 @@ dataset that exists.
 
 | Claim | Status |
 | --- | --- |
-| The MVP's core flows work end to end on mobile, tablet and desktop | **Validated** — 142 automated checks, [doc 17](../08-engineering/testing.md) |
+| The MVP's core flows work end to end on mobile, tablet and desktop | **Validated** — 151 automated checks, [doc 17](../08-engineering/testing.md) |
 | A care entry cannot be silently rewritten | **Validated** — append-only revision trail with tests |
 | A family cannot open another family's care case | **Validated** — enforced server-side, covered end to end |
 | A replacement attendant receives the previous attendant's handover | **Validated** — the mechanism works; whether it *helps* is E3 and untested |

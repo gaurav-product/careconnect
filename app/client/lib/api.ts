@@ -1,3 +1,5 @@
+import { IS_DEMO, demoServer } from './demo';
+
 export interface ApiError {
   error: string;
   message: string;
@@ -18,6 +20,7 @@ export class RequestError extends Error implements ApiError {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  if (IS_DEMO) return demoRequest<T>(path, init);
   let res: Response;
   try {
     res = await fetch(`/api${path}`, {
@@ -36,6 +39,16 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const body = text ? safeParse(text) : {};
   if (!res.ok) throw new RequestError(body, res.status);
   return body as T;
+}
+
+/** The live demo answers from CareConnect's own routes, running in this browser (see app/demo). */
+async function demoRequest<T>(path: string, init?: RequestInit): Promise<T> {
+  const server = await demoServer();
+  const body = typeof init?.body === 'string' ? JSON.parse(init.body) : undefined;
+  const res = await server.handle(init?.method ?? 'GET', `/api${path}`, body);
+  if (res.status === 204) return undefined as T;
+  if (res.status >= 400) throw new RequestError((res.body ?? {}) as Partial<ApiError>, res.status);
+  return res.body as T;
 }
 
 function safeParse(text: string): any {
