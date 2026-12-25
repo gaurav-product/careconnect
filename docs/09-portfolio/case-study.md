@@ -260,7 +260,7 @@ scheduler — also disclosed.
 
 ## 13 · QA
 
-**142 automated checks** — 70 unit and integration tests, 72 end-to-end journeys across
+**151 automated checks** — 79 unit and integration tests, 72 end-to-end journeys across
 phone, tablet and desktop, plus the accessibility sweep. Zero console errors on eleven
 captured screens. Every workflow in the definition of done has an end-to-end test behind it.
 
@@ -299,7 +299,7 @@ The section a hiring manager should read first.
 
 | Claim | Evidence |
 | --- | --- |
-| The core flows work end to end on phone, tablet and desktop | 142 automated checks |
+| The core flows work end to end on phone, tablet and desktop | 151 automated checks |
 | A care entry cannot be silently rewritten | Append-only revision trail with tests |
 | A family cannot open another family's care case | Enforced server-side, covered end to end |
 | A replacement attendant receives the previous handover | The mechanism works; whether it *helps* is untested |

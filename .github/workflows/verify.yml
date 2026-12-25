@@ -35,6 +35,9 @@ jobs:
       - name: End-to-end tests (phone, tablet, desktop)
         run: npm run test:e2e
 
+      - name: Live demo (runs in the browser, GitHub Pages build)
+        run: npx playwright test -c playwright.demo.config.ts
+
       - name: Accessibility sweep
         run: |
           npm run reset-demo

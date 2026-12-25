@@ -30,7 +30,7 @@
 > "Strip finished, chemist was shut" is a problem a daughter in Bengaluru can fix in ten
 > minutes. A blank tick tells her nothing — and teaches the attendant to lie.
 >
-> Then I built it: React + Express, 142 automated checks, two QA passes.
+> Then I built it: React + Express, 151 automated checks, two QA passes.
 >
 > The second pass found the one that mattered. Care entries could be silently rewritten —
 > "missed, strip finished" could quietly become "given" before the shift closed. In a

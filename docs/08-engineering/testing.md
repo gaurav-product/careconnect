@@ -1,12 +1,12 @@
 # 17 · Testing
 
-**Status: 70 unit and integration tests + 72 end-to-end journeys (24 scenarios × phone,
+**Status: 79 unit and integration tests + 72 end-to-end journeys (24 scenarios × phone,
 tablet and desktop) + a mechanical accessibility sweep of 7 signed-in pages + a
 documentation consistency audit. All passing. No console or page errors on any of the 18
 captured screens; 0 accessibility issues; 0 documentation inconsistencies.**
 
 ```
-npm test            # 70 tests, ~5s
+npm test            # 79 tests, ~5s
 npm run test:e2e    # 51 journeys across phone (Pixel 7), tablet (820×1180) and desktop
 npm run audit:a11y  # contrast, touch targets, labels, headings, landmarks
 npm run shots       # captures the screenshots and fails on any console error
