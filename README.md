@@ -209,7 +209,8 @@ on SQLite compiled to WebAssembly ([sql.js](https://github.com/sql-js/sql.js)). 
 fictional episode; anything you enter is kept only in that browser, and **Reset demo** starts again.
 No server, no accounts, nothing sent anywhere. Three server modules are swapped for browser versions
 in [`app/demo/`](app/demo); every route, service and the seed are the same code the server runs.
-Address once GitHub Pages is on: https://gaurav-product.github.io/careconnect/
+Try it: https://gaurav-product.github.io/portfolio/live/careconnect/ (published by the portfolio site's deploy,
+which builds it from this repository with `DEMO_BASE=/portfolio/live/careconnect/`).
 
 **Every command:**
 
@@ -227,7 +228,7 @@ Address once GitHub Pages is on: https://gaurav-product.github.io/careconnect/
 | `npm run audit:consistency` | Documentation consistency audit |
 | `npm run shots` | Regenerate all 18 screenshots from the running app |
 | **`npm run verify`** | **All of the above checks, in order** |
-| `npm run build:demo` | The live demo: the whole app in the browser, for GitHub Pages (`dist/demo`) |
+| `npm run build:demo` | The live demo: the whole app in the browser, as a static site (`dist/demo`; set `DEMO_BASE` for its path) |
 | `npm run preview:demo` | Serve that build at http://127.0.0.1:4174/careconnect/ |
 | `npx playwright test -c playwright.demo.config.ts` | Build the demo and walk the family and attendant journeys in it |
 
