@@ -1,10 +1,10 @@
 name: live-demo
 
-# Builds the in-browser demo (npm run build:demo) and publishes it to GitHub Pages at /careconnect/.
-# Needs GitHub Pages turned on for this repository, with "GitHub Actions" as the source.
+# Builds the in-browser demo (npm run build:demo) and publishes it to this repository's GitHub Pages.
+# MANUAL ONLY: the live demo is published on the portfolio site (gaurav-product.github.io/portfolio/live/careconnect/),
+# whose deploy builds it from this repository. Use this only if Pages is turned on here
+# (Settings → Pages → Source: GitHub Actions).
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
