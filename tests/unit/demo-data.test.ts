@@ -12,6 +12,8 @@ const { getDb } = await import('../../app/server/db.js');
 const { seedDemo } = await import('../../app/server/demoSeed.js');
 
 const OLD = /Max S(uper|aket)|Saket|Sahyog|Menon/;
+/** the sample doctor's earlier name; a line may break in the middle of it */
+const OLD_DOCTOR = /Dr\.\s+Demo\b/;
 const REAL_NUMBER = /(?<!\d)[6-9]\d{9}(?!\d)/;
 
 /** Every value in every table, as text. */
@@ -44,6 +46,6 @@ describe('demo data', () => {
   it('is the only place they could come back: the app and the README are clean too', () => {
     const files = execFileSync('git', ['ls-files', 'app', 'README.md', 'scripts', 'docs'], { encoding: 'utf8' })
       .split('\n').filter((f) => /\.(tsx?|md|html)$/.test(f) && fs.existsSync(f));
-    expect(files.filter((f) => { const text = fs.readFileSync(f, 'utf8'); return OLD.test(text) || REAL_NUMBER.test(text); })).toEqual([]);
+    expect(files.filter((f) => { const text = fs.readFileSync(f, 'utf8'); return OLD.test(text) || OLD_DOCTOR.test(text) || REAL_NUMBER.test(text); })).toEqual([]);
   });
 });

@@ -28,7 +28,7 @@ This workflow has never run on real CI. It is written against what passes
 locally, but the first run is a test of the workflow as much as of the code.
 If it fails, that is the most likely reason.
 
-Expected on a green run: 70 unit/integration tests, 72 end-to-end tests
+Expected on a green run: 86 unit/integration tests, 72 end-to-end tests
 across three viewports, 0 accessibility issues, 0 consistency issues.
 
 ## Optional repository settings
