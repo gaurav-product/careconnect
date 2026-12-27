@@ -4,13 +4,14 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { DEMO_PHONES } from '../../app/shared/demo';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'careconnect-demo-'));
 process.env.DB_PATH = path.join(dir, 'demo.db');
 const { getDb } = await import('../../app/server/db.js');
 const { seedDemo } = await import('../../app/server/demoSeed.js');
 
-const OLD = /Max S(uper|aket)|Sahyog|Menon|\bIyer\b|Sunita Devi|Reena Kumari/;
+const OLD = /Max S(uper|aket)|Saket|Sahyog|Menon/;
 const REAL_NUMBER = /(?<!\d)[6-9]\d{9}(?!\d)/;
 
 /** Every value in every table, as text. */
@@ -31,10 +32,13 @@ describe('demo data', () => {
   it('holds no number that a real person could own', () => {
     expect(values.length).toBeGreaterThan(500);
     expect(values.filter((v) => REAL_NUMBER.test(v))).toEqual([]);
+    const numbers = [...new Set(values.filter((v) => /^\d{10}$/.test(v)))].sort();
+    expect(numbers).toEqual([...DEMO_PHONES]);
   });
 
-  it('holds none of the earlier names, which looked real', () => {
+  it('names the sample hospital, agency and doctor, and none of the earlier ones that looked real', () => {
     expect(values.filter((v) => OLD.test(v))).toEqual([]);
+    expect(values).toEqual(expect.arrayContaining(['Sample City Hospital', 'Sample Home Care', 'Dr. Sample (Orthopaedics)', 'Ramesh Iyer', 'Ananya Iyer', 'Sunita Devi', 'Reena Kumari']));
   });
 
   it('is the only place they could come back: the app and the README are clean too', () => {

@@ -128,7 +128,7 @@ async function main() {
       await page.getByRole('button', { name: 'Sign in' }).click();
       await page.waitForLoadState('networkidle');
       if (spec.path !== 'duty') {
-        await page.getByRole('link', { name: /Ramesh, demo patient/ }).click();
+        await page.getByRole('link', { name: /Ramesh Iyer/ }).click();
         await page.waitForLoadState('networkidle');
         if (spec.path === 'day') await page.getByRole('link', { name: 'See the full day' }).click();
         else if (spec.path === 'handover') await page.getByRole('link', { name: 'Handover pack' }).click();

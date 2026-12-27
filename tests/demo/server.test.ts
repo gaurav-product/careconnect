@@ -39,12 +39,14 @@ describe('the in-browser CareConnect server runs the real routes', () => {
     expect(JSON.stringify((await again.handle('GET', `/api/plans/${planId}/today`)).body).length).toBe(before);
   });
 
-  it('forgets a copy saved by the first demo, which held other names and numbers', async () => {
+  it('forgets copies saved by earlier demos, which held other names and numbers', async () => {
     const old = memoryStorage();
     old.setItem('careconnect-demo-v1', JSON.stringify({ day: '2026-09-17', db: '', cookies: {} }));
+    old.setItem('careconnect-demo-v2', JSON.stringify({ day: '2026-09-17', db: '', cookies: {} }));
     await startDemo({ storage: old });
     expect(old.getItem('careconnect-demo-v1')).toBeNull();
-    expect(old.getItem('careconnect-demo-v2')).not.toBeNull();
+    expect(old.getItem('careconnect-demo-v2')).toBeNull();
+    expect(old.getItem('careconnect-demo-v3')).not.toBeNull();
   });
 
   it('reset brings back the seeded episode and signs out', async () => {

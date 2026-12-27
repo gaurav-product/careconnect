@@ -1,6 +1,6 @@
 # 17 · Testing
 
-**Status: 84 unit and integration tests + 72 end-to-end journeys (24 scenarios × phone,
+**Status: 86 unit and integration tests + 72 end-to-end journeys (24 scenarios × phone,
 tablet and desktop) + a mechanical accessibility sweep of 7 signed-in pages + a
 documentation consistency audit. All passing. No console or page errors on any of the 18
 captured screens; 0 accessibility issues; 0 documentation inconsistencies.**

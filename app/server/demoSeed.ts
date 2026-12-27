@@ -33,11 +33,11 @@ export function seedDemo(log: (line: string) => void = console.log): void {
     const t = (d: string, h: string) => iso(d, h);
 
     db.prepare('INSERT INTO users (id,name,phone,password_hash,role,lang,created_at) VALUES (?,?,?,?,?,?,?)')
-      .run(familyId, 'Ananya, demo family', '0000000005', pw, 'family', 'en', t(dischargeDate, '09:00'));
+      .run(familyId, 'Ananya Iyer', '0000000005', pw, 'family', 'en', t(dischargeDate, '09:00'));
     db.prepare('INSERT INTO users (id,name,phone,password_hash,role,lang,created_at) VALUES (?,?,?,?,?,?,?)')
-      .run(attendant1Id, 'Sunita, demo attendant', '0000000003', pw, 'attendant', 'hi', t(dischargeDate, '10:00'));
+      .run(attendant1Id, 'Sunita Devi', '0000000003', pw, 'attendant', 'hi', t(dischargeDate, '10:00'));
     db.prepare('INSERT INTO users (id,name,phone,password_hash,role,lang,created_at) VALUES (?,?,?,?,?,?,?)')
-      .run(attendant2Id, 'Reena, demo attendant', '0000000004', pw, 'attendant', 'hi', t(addDays(dischargeDate, 5), '10:00'));
+      .run(attendant2Id, 'Reena Kumari', '0000000004', pw, 'attendant', 'hi', t(addDays(dischargeDate, 5), '10:00'));
 
     const planId = newId('pln');
     db.prepare(
@@ -46,9 +46,9 @@ export function seedDemo(log: (line: string) => void = console.log): void {
         notes, created_at, updated_at)
        VALUES (?,?,?,?,?,?,?,?,?,?, 'active', ?,?,?,?,?,?,?)`
     ).run(
-      planId, familyId, 'Ramesh, demo patient', 74, 'male', 'New Delhi', 'Example Hospital (demo)',
+      planId, familyId, 'Ramesh Iyer', 74, 'male', 'New Delhi', 'Sample City Hospital',
       'Right hip replacement (cemented), operated 3 days before discharge', dischargeDate, EPISODE_DAYS,
-      'Dr. Demo (Orthopaedics)', '0000000001', 'Vikram, demo son', '0000000002',
+      'Dr. Sample (Orthopaedics)', '0000000001', 'Vikram Iyer (son, Gurugram)', '0000000002',
       'Sleeps in the ground-floor room. Walker beside the bed. Does not wear his hearing aid at night — knock loudly.',
       t(dischargeDate, '09:10'), t(dischargeDate, '09:10')
     );
@@ -59,19 +59,19 @@ export function seedDemo(log: (line: string) => void = console.log): void {
     db.prepare(
       `INSERT INTO plan_members (id,plan_id,user_id,role,status,display_name,phone,invite_code,agency_name,started_at,ended_at,end_reason,created_at)
        VALUES (?,?,?,'owner','active',?,?,NULL,NULL,?,NULL,NULL,?)`
-    ).run(ownerMemberId, planId, familyId, 'Ananya, demo family', '0000000005', t(dischargeDate, '09:10'), t(dischargeDate, '09:10'));
+    ).run(ownerMemberId, planId, familyId, 'Ananya Iyer', '0000000005', t(dischargeDate, '09:10'), t(dischargeDate, '09:10'));
     db.prepare(
       `INSERT INTO plan_members (id,plan_id,user_id,role,status,display_name,phone,invite_code,agency_name,started_at,ended_at,end_reason,created_at)
        VALUES (?,?,?,'attendant','ended',?,?,?,?,?,?,?,?)`
     ).run(
-      attendant1MemberId, planId, attendant1Id, 'Sunita, demo attendant', '0000000003', newInviteCode(), 'Example Home Care (demo)',
+      attendant1MemberId, planId, attendant1Id, 'Sunita Devi', '0000000003', newInviteCode(), 'Sample Home Care',
       t(dischargeDate, '11:00'), t(addDays(dischargeDate, 5), '19:30'), 'Left for her village at short notice', t(dischargeDate, '10:30')
     );
     db.prepare(
       `INSERT INTO plan_members (id,plan_id,user_id,role,status,display_name,phone,invite_code,agency_name,started_at,ended_at,end_reason,created_at)
        VALUES (?,?,?,'attendant','active',?,?,?,?,?,NULL,NULL,?)`
     ).run(
-      attendant2MemberId, planId, attendant2Id, 'Reena, demo attendant', '0000000004', 'DEMO01', 'Example Home Care (demo)',
+      attendant2MemberId, planId, attendant2Id, 'Reena Kumari', '0000000004', 'DEMO01', 'Sample Home Care',
       t(addDays(dischargeDate, 6), '07:30'), t(addDays(dischargeDate, 5), '20:00')
     );
 
@@ -207,7 +207,7 @@ export function seedDemo(log: (line: string) => void = console.log): void {
             alertId, planId, 'red_flag', 'urgent', 'Warning sign reported: Wound is red, warm, bleeding or leaking',
             'Skin around the lower stitch is red and warm to touch. Slight yellow stain on the gauze.', obsId,
             t(date, '10:41'), t(date, '10:58'), familyId, t(date, '18:20'),
-            'Sent photo to Dr. Demo on WhatsApp. He added Augmentin and asked for a dressing change tomorrow.'
+            'Sent photo to Dr. Sample on WhatsApp. He added Augmentin and asked for a dressing change tomorrow.'
           );
           const tempAlert = newId('alt');
           db.prepare(
@@ -216,7 +216,7 @@ export function seedDemo(log: (line: string) => void = console.log): void {
           ).run(
             tempAlert, planId, 'vital_out_of_range', 'watch', 'TEMP reading outside the expected range',
             'Recorded 101.4 at 09:10. Expected 96–100.4.', null, t(date, '09:11'), t(date, '10:58'), familyId,
-            t(date, '18:20'), 'Same call with Dr. Demo — fever settled after the antibiotic change.'
+            t(date, '18:20'), 'Same call with Dr. Sample — fever settled after the antibiotic change.'
           );
         }
       }
@@ -271,8 +271,8 @@ export function seedDemo(log: (line: string) => void = console.log): void {
         `INSERT INTO notifications (id, plan_id, alert_id, channel, to_name, to_phone, message, status, created_at)
          VALUES (?,?,?,?,?,?,?, 'queued_stub', ?)`
       ).run(
-        newId('ntf'), planId, a.id, a.severity === 'urgent' ? 'whatsapp' : 'app', 'Ananya, demo family', '0000000005',
-        `${a.severity === 'urgent' ? '[Urgent] ' : ''}Ramesh, demo patient: ${a.title}. ${a.detail}`.slice(0, 400), a.created_at
+        newId('ntf'), planId, a.id, a.severity === 'urgent' ? 'whatsapp' : 'app', 'Ananya Iyer', '0000000005',
+        `${a.severity === 'urgent' ? '[Urgent] ' : ''}Ramesh Iyer: ${a.title}. ${a.detail}`.slice(0, 400), a.created_at
       );
     }
 

@@ -10,7 +10,7 @@ const noSideScroll = (page: Page) => page.evaluate(() => document.documentElemen
 
 async function signIn(page: Page, who: 'Family (Ananya)' | 'Attendant (Reena)') {
   await page.goto('/careconnect/');
-  await expect(page.getByRole('note', { name: 'About this demo' })).toContainText('fictional patient');
+  await expect(page.getByRole('note', { name: 'About this demo' })).toContainText('Demo data. All people and places are invented.');
   await page.getByRole('button', { name: who }).click();
   await page.getByRole('button', { name: /^Sign in/ }).click();
 }
@@ -19,7 +19,7 @@ test('the family member opens the seeded episode, without a server', async ({ pa
   const errors = watchErrors(page);
   await signIn(page, 'Family (Ananya)');
   await expect(page).toHaveURL(/\/careconnect\/#\/plans$/);
-  await page.getByRole('link', { name: /Ramesh, demo patient/ }).first().click();
+  await page.getByRole('link', { name: /Ramesh Iyer/ }).first().click();
   await expect(page.getByText(/Day 9 of 30/i).first()).toBeVisible();
   expect(await noSideScroll(page)).toBeLessThanOrEqual(0);
   // a deep link (a #/ address) opens the same screen on reload, on any static host

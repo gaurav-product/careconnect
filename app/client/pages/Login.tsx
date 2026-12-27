@@ -4,7 +4,7 @@ import { AuthShell } from '../components/AppShell';
 import { Button, Card, Field } from '../components/ui';
 import { api, RequestError } from '../lib/api';
 import { useAuth, type SessionUser } from '../lib/auth';
-import { DEMO_LOGIN } from '../../shared/demo';
+import { DEMO_LOGIN, DEMO_NOTICE } from '../../shared/demo';
 
 export default function Login() {
   const { setUser } = useAuth();
@@ -92,7 +92,7 @@ export default function Login() {
       <div className="mt-4 rounded-2xl border border-dashed border-leaf-300 bg-white/70 p-4">
         <p className="text-sm font-semibold text-ink">Demo logins</p>
         <p className="mt-1 text-sm text-ink-soft">
-          This is a portfolio prototype seeded with one fictional episode. No real patient data.
+          {DEMO_NOTICE} This is a portfolio prototype with one fictional episode.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Button size="sm" variant="secondary" onClick={() => fillDemo('family')}>

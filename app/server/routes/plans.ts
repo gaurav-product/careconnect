@@ -7,6 +7,7 @@ import { istDate, newId, newInviteCode, nowIso, p } from '../util.js';
 import { getPlanBundle, planDates, getDayRecord, isDocumentedCareDay, isCompleteCareDay, buildHandover } from '../services/record.js';
 import { sweepPlanAlerts } from '../services/alerts.js';
 import { track } from '../services/events.js';
+import { isDemoPhone } from '../../shared/demo.js';
 import { TEMPLATES, getTemplate } from '../templates.js';
 
 export const planRouter = Router();
@@ -268,7 +269,7 @@ planRouter.post('/:id/members', (req: AuthedRequest, res) => {
   const parsed = z
     .object({
       display_name: z.string().trim().min(2, "Enter the attendant's name.").max(60),
-      phone: z.string().trim().regex(/^[6-9]\d{9}$/, 'Enter a 10-digit mobile number.').optional(),
+      phone: z.string().trim().refine((v) => /^[6-9]\d{9}$/.test(v) || isDemoPhone(v), 'Enter a 10-digit mobile number.').optional(),
       agency_name: z.string().trim().max(60).nullish(),
       role: z.enum(['attendant', 'family']).default('attendant')
     })

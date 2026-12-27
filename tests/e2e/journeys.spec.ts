@@ -16,9 +16,9 @@ test.describe('the seeded episode', () => {
   test('a family member sees where the recovery stands and can open any day', async ({ page }) => {
     await signIn(page, '0000000005');
     await expect(page.getByRole('heading', { name: 'Your care plans' })).toBeVisible();
-    await page.getByRole('link', { name: /Ramesh, demo patient/ }).click();
+    await page.getByRole('link', { name: /Ramesh Iyer/ }).click();
 
-    await expect(page.getByRole('heading', { name: 'Ramesh, demo patient' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Ramesh Iyer' })).toBeVisible();
     await expect(page.getByText(/Day 9 of 30/)).toBeVisible();
     await expect(page.getByText('Right now')).toBeVisible();
 
@@ -30,7 +30,7 @@ test.describe('the seeded episode', () => {
 
   test('the handover pack is complete enough to hand to a stranger', async ({ page }) => {
     await signIn(page, '0000000005');
-    await page.getByRole('link', { name: /Ramesh, demo patient/ }).click();
+    await page.getByRole('link', { name: /Ramesh Iyer/ }).click();
     await page.getByRole('link', { name: 'Handover pack' }).click();
     await expect(page.getByRole('heading', { name: 'Handover pack' })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Warning signs/ })).toBeVisible();
@@ -41,7 +41,7 @@ test.describe('the seeded episode', () => {
 
   test('insights are labelled as definitions, not traction', async ({ page }) => {
     await signIn(page, '0000000005');
-    await page.getByRole('link', { name: /Ramesh, demo patient/ }).click();
+    await page.getByRole('link', { name: /Ramesh Iyer/ }).click();
     await page.getByRole('link', { name: 'Insights' }).click();
     await expect(page.getByText(/not evidence of real-world performance/)).toBeVisible();
     await expect(page.getByRole('heading', { name: /North star/ })).toBeVisible();
@@ -49,7 +49,7 @@ test.describe('the seeded episode', () => {
 
   test('the attendant lands straight on the shift, not a dashboard', async ({ page }) => {
     await signIn(page, '0000000004');
-    await expect(page.getByText('Ramesh, demo patient')).toBeVisible();
+    await expect(page.getByText('Ramesh Iyer')).toBeVisible();
     await expect(page.getByRole('heading', { name: /Medicines/ })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Care tasks/ })).toBeVisible();
     await expect(page.getByRole('button', { name: /End shift/ })).toBeVisible();
@@ -174,13 +174,13 @@ test.describe('honesty and safety, after the self-critique pass', () => {
 
   test('the family is told the app does not diagnose', async ({ page }) => {
     await signIn(page, '0000000005');
-    await page.getByRole('link', { name: /Ramesh, demo patient/ }).click();
+    await page.getByRole('link', { name: /Ramesh Iyer/ }).click();
     await expect(page.getByText(/does not diagnose anything/)).toBeVisible();
   });
 
   test('the notification outbox admits that delivery is not connected', async ({ page }) => {
     await signIn(page, '0000000005');
-    await page.getByRole('link', { name: /Ramesh, demo patient/ }).click();
+    await page.getByRole('link', { name: /Ramesh Iyer/ }).click();
     await page.getByRole('link', { name: 'Insights' }).click();
     await expect(page.getByRole('heading', { name: /Notification outbox/ })).toBeVisible();
     await expect(page.getByText(/nothing is actually sent/)).toBeVisible();
@@ -190,7 +190,7 @@ test.describe('honesty and safety, after the self-critique pass', () => {
 test.describe('the record cannot be quietly rewritten', () => {
   test('a correction keeps the earlier value, visible to the family', async ({ page }) => {
     await signIn(page, '0000000005');
-    await page.getByRole('link', { name: /Ramesh, demo patient/ }).click();
+    await page.getByRole('link', { name: /Ramesh Iyer/ }).click();
     // The seeded correction sits on day 7 of the episode.
     await page.getByRole('link', { name: /Day 7:/ }).click();
     await expect(page.getByRole('heading', { name: 'Corrections during the day' })).toBeVisible();
@@ -200,7 +200,7 @@ test.describe('the record cannot be quietly rewritten', () => {
 
   test('the north star says documented, never verified', async ({ page }) => {
     await signIn(page, '0000000005');
-    await page.getByRole('link', { name: /Ramesh, demo patient/ }).click();
+    await page.getByRole('link', { name: /Ramesh Iyer/ }).click();
     await page.getByRole('link', { name: 'Insights' }).click();
     await expect(page.getByRole('heading', { name: /North star — documented care days/ })).toBeVisible();
     await expect(page.getByText(/Calling that .verified. would claim more than the product can do/)).toBeVisible();
@@ -221,7 +221,7 @@ test.describe('access control and continuity, end to end', () => {
 
     // First, learn a real plan URL as the legitimate owner.
     await signIn(outsider, '0000000005');
-    await outsider.getByRole('link', { name: /Ramesh, demo patient/ }).click();
+    await outsider.getByRole('link', { name: /Ramesh Iyer/ }).click();
     await outsider.waitForLoadState('networkidle');
     const planUrl = outsider.url();
     await outsider.getByRole('button', { name: 'Sign out' }).click();
@@ -236,7 +236,7 @@ test.describe('access control and continuity, end to end', () => {
 
     await outsider.goto(planUrl);
     await expect(outsider.getByText(/do not have access/i)).toBeVisible();
-    await expect(outsider.getByText('Ramesh, demo patient')).toHaveCount(0);
+    await expect(outsider.getByText('Ramesh Iyer')).toHaveCount(0);
 
     await ctx.close();
   });

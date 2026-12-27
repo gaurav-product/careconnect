@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
+import { DEMO_PHONES } from '../../app/shared/demo.js';
 import { cleanup, freshApp } from './helpers.js';
 
 let ctx: ReturnType<typeof freshApp>;
@@ -12,8 +13,15 @@ describe('authentication', () => {
   it('does not let anyone register a demo number', async () => {
     const res = await request(ctx.app)
       .post('/api/auth/register')
-      .send({ name: 'Test User', phone: '0000000009', password: 'password123', role: 'family' });
+      .send({ name: 'Test User', phone: '0000000005', password: 'password123', role: 'family' });
     expect(res.status).toBe(400);
+  });
+
+  it('signs in with the exact demo numbers only; the 6 to 9 rule holds for every other number', async () => {
+    const status = async (phone: string) => (await request(ctx.app).post('/api/auth/login').send({ phone, password: 'x' })).status;
+    // no demo account is seeded here, so an allowed number is unknown (401) and any other is malformed (400)
+    for (const phone of DEMO_PHONES) expect(await status(phone), phone).toBe(401);
+    for (const phone of ['0000000006', '0000000000', '0000000009', '0123456789', '5810000001']) expect(await status(phone), phone).toBe(400);
   });
 
   it('rejects a malformed mobile number with a field-level message', async () => {
@@ -35,7 +43,7 @@ describe('authentication', () => {
   it('registers, sets a session cookie and returns the user', async () => {
     const res = await request(ctx.app)
       .post('/api/auth/register')
-      .send({ name: 'Ananya, demo family', phone: '9810000002', password: 'password123', role: 'family' });
+      .send({ name: 'Ananya Iyer', phone: '9810000002', password: 'password123', role: 'family' });
     expect(res.status).toBe(201);
     expect(res.body.user.role).toBe('family');
     const cookie = res.headers['set-cookie'][0];
@@ -65,7 +73,7 @@ describe('authentication', () => {
     const agent = request.agent(ctx.app);
     await agent.post('/api/auth/login').send({ phone: '9810000002', password: 'password123' });
     const me = await agent.get('/api/auth/me');
-    expect(me.body.user.name).toBe('Ananya, demo family');
+    expect(me.body.user.name).toBe('Ananya Iyer');
     await agent.post('/api/auth/logout');
     const after = await agent.get('/api/auth/me');
     // Being signed out is a normal state, so the probe answers 200 with no user.

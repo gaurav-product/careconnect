@@ -8,7 +8,7 @@ let planId: string;
 
 beforeAll(async () => {
   ctx = freshApp('plans');
-  family = await signUp(ctx.app, { name: 'Ananya, demo family', phone: '9810000010', role: 'family' });
+  family = await signUp(ctx.app, { name: 'Ananya Iyer', phone: '9810000010', role: 'family' });
 });
 afterAll(() => cleanup(ctx.file));
 
@@ -72,12 +72,12 @@ describe('care plan setup', () => {
 
 describe('attendants and invites', () => {
   it('creates an invite code the attendant can redeem once', async () => {
-    const invite = await family.post(`/api/plans/${planId}/members`).send({ display_name: 'Reena, demo attendant' });
+    const invite = await family.post(`/api/plans/${planId}/members`).send({ display_name: 'Reena Kumari' });
     expect(invite.status).toBe(201);
     const code = invite.body.invite_code;
     expect(code).toHaveLength(6);
 
-    const attendant = await signUp(ctx.app, { name: 'Reena, demo attendant', phone: '9810000013', role: 'attendant' });
+    const attendant = await signUp(ctx.app, { name: 'Reena Kumari', phone: '9810000013', role: 'attendant' });
     const accept = await attendant.post('/api/invites/accept').send({ code });
     expect(accept.status).toBe(200);
     expect(accept.body.plan_id).toBe(planId);
@@ -85,6 +85,14 @@ describe('attendants and invites', () => {
     const other = await signUp(ctx.app, { name: 'Someone', phone: '9810000014', role: 'attendant' });
     const reuse = await other.post('/api/invites/accept').send({ code });
     expect(reuse.status).toBe(409);
+  });
+
+  it('takes a demo number for an attendant, and no other number outside the 6 to 9 rule', async () => {
+    const plan = (await family.post('/api/plans').send(samplePlan)).body.plan_id;
+    const invite = async (phone: string) => (await family.post(`/api/plans/${plan}/members`).send({ display_name: 'Sunita Devi', phone })).status;
+    expect(await invite('0000000003')).toBe(201);
+    expect(await invite('0000000006')).toBe(400);
+    expect(await invite('5810000001')).toBe(400);
   });
 
   it('rejects an unknown invite code with a human message', async () => {
