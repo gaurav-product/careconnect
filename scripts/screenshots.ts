@@ -42,8 +42,8 @@ async function main() {
   fam.on('console', (m: any) => m.type() === 'error' && problems.push(`console: ${m.text()}`));
   await fam.goto(`${BASE}/login`);
   await shot(fam, '01-sign-in');
-  await signIn(fam, '9810012345');
-  await fam.getByRole('link', { name: /Ramesh Iyer/ }).click();
+  await signIn(fam, '0000000005');
+  await fam.getByRole('link', { name: /Ramesh, demo patient/ }).click();
   await fam.waitForLoadState('networkidle');
   await shot(fam, '02-family-dashboard', true);
 
@@ -53,7 +53,7 @@ async function main() {
 
   // The day that carries a correction — the record's integrity story.
   await fam.goto(`${BASE}/plans`);
-  await fam.getByRole('link', { name: /Ramesh Iyer/ }).click();
+  await fam.getByRole('link', { name: /Ramesh, demo patient/ }).click();
   await fam.waitForLoadState('networkidle');
   // Find the day that actually carries a correction, by asking the API rather than
   // guessing at a label — the screenshot must show the real thing.
@@ -91,7 +91,7 @@ async function main() {
   // --- attendant, on a phone ---
   const att = await phone.newPage();
   att.on('console', (m: any) => m.type() === 'error' && problems.push(`console: ${m.text()}`));
-  await signIn(att, '9810055555');
+  await signIn(att, '0000000004');
   await att.waitForLoadState('networkidle');
   await shot(att, '07-attendant-shift', true);
 
@@ -111,8 +111,8 @@ async function main() {
   // --- the family dashboard on a phone, since that is where most of it is read ---
   const famPhone = await phone.newPage();
   famPhone.on('console', (m: any) => m.type() === 'error' && problems.push(`console: ${m.text()}`));
-  await signIn(famPhone, '9810012345');
-  await famPhone.getByRole('link', { name: /Ramesh Iyer/ }).click();
+  await signIn(famPhone, '0000000005');
+  await famPhone.getByRole('link', { name: /Ramesh, demo patient/ }).click();
   await famPhone.waitForLoadState('networkidle');
   await shot(famPhone, '10-family-dashboard-mobile', true);
 
@@ -168,8 +168,8 @@ async function main() {
   const tablet = await browser.newContext({ viewport: { width: 820, height: 1180 }, deviceScaleFactor: 2 });
   const tabPage = await tablet.newPage();
   tabPage.on('console', (m: any) => m.type() === 'error' && problems.push(`console: ${m.text()}`));
-  await signIn(tabPage, '9810012345');
-  await tabPage.getByRole('link', { name: /Ramesh Iyer/ }).click();
+  await signIn(tabPage, '0000000005');
+  await tabPage.getByRole('link', { name: /Ramesh, demo patient/ }).click();
   await tabPage.waitForLoadState('networkidle');
   await shot(tabPage, '18-family-tablet', true);
   await tablet.close();

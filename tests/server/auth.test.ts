@@ -9,6 +9,13 @@ beforeAll(() => {
 afterAll(() => cleanup(ctx.file));
 
 describe('authentication', () => {
+  it('does not let anyone register a demo number', async () => {
+    const res = await request(ctx.app)
+      .post('/api/auth/register')
+      .send({ name: 'Test User', phone: '0000000009', password: 'password123', role: 'family' });
+    expect(res.status).toBe(400);
+  });
+
   it('rejects a malformed mobile number with a field-level message', async () => {
     const res = await request(ctx.app)
       .post('/api/auth/register')
@@ -28,7 +35,7 @@ describe('authentication', () => {
   it('registers, sets a session cookie and returns the user', async () => {
     const res = await request(ctx.app)
       .post('/api/auth/register')
-      .send({ name: 'Ananya Iyer', phone: '9810000002', password: 'password123', role: 'family' });
+      .send({ name: 'Ananya, demo family', phone: '9810000002', password: 'password123', role: 'family' });
     expect(res.status).toBe(201);
     expect(res.body.user.role).toBe('family');
     const cookie = res.headers['set-cookie'][0];
@@ -58,7 +65,7 @@ describe('authentication', () => {
     const agent = request.agent(ctx.app);
     await agent.post('/api/auth/login').send({ phone: '9810000002', password: 'password123' });
     const me = await agent.get('/api/auth/me');
-    expect(me.body.user.name).toBe('Ananya Iyer');
+    expect(me.body.user.name).toBe('Ananya, demo family');
     await agent.post('/api/auth/logout');
     const after = await agent.get('/api/auth/me');
     // Being signed out is a normal state, so the probe answers 200 with no user.

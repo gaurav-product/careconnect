@@ -11,8 +11,8 @@ beforeAll(async () => {
   ctx = freshApp('care');
   family = await signUp(ctx.app, { name: 'Ananya', phone: '9820000001', role: 'family' });
   planId = (await family.post('/api/plans').send(samplePlan)).body.plan_id;
-  const invite = await family.post(`/api/plans/${planId}/members`).send({ display_name: 'Reena Kumari' });
-  attendant = await signUp(ctx.app, { name: 'Reena Kumari', phone: '9820000002', role: 'attendant' });
+  const invite = await family.post(`/api/plans/${planId}/members`).send({ display_name: 'Reena, demo attendant' });
+  attendant = await signUp(ctx.app, { name: 'Reena, demo attendant', phone: '9820000002', role: 'attendant' });
   await attendant.post('/api/invites/accept').send({ code: invite.body.invite_code });
 });
 afterAll(() => cleanup(ctx.file));
@@ -129,11 +129,11 @@ describe('escalation', () => {
     expect(ack.body.status).toBe('acknowledged');
     const noNote = await family.post(`/api/alerts/${open.id}/resolve`).send({ note: '' });
     expect(noNote.status).toBe(400);
-    const done = await family.post(`/api/alerts/${open.id}/resolve`).send({ note: 'Spoke to Dr Menon, antibiotic added.' });
+    const done = await family.post(`/api/alerts/${open.id}/resolve`).send({ note: 'Spoke to Dr. Demo, antibiotic added.' });
     expect(done.status).toBe(200);
     const after = (await family.get(`/api/plans/${planId}/alerts`)).body.alerts.find((a: any) => a.id === open.id);
     expect(after.status).toBe('resolved');
-    expect(after.resolution_note).toMatch(/Menon/);
+    expect(after.resolution_note).toMatch(/Dr\. Demo/);
   });
 
   it('will not let an attendant close an alert', async () => {
@@ -172,7 +172,7 @@ describe('continuity when the attendant changes', () => {
 
   it('ends an attendant, revokes their access and saves a handover', async () => {
     const members = (await family.get(`/api/plans/${planId}/members`)).body.members;
-    const reena = members.find((m: any) => m.display_name === 'Reena Kumari');
+    const reena = members.find((m: any) => m.display_name === 'Reena, demo attendant');
     const res = await family.post(`/api/plans/${planId}/members/${reena.id}/end`).send({ reason: 'Went back to her village' });
     expect(res.status).toBe(200);
 
@@ -181,7 +181,7 @@ describe('continuity when the attendant changes', () => {
 
     const handovers = await family.get(`/api/plans/${planId}/handovers`);
     expect(handovers.body.handovers[0].reason).toMatch(/village/);
-    expect(handovers.body.handovers[0].from_name).toBe('Reena Kumari');
+    expect(handovers.body.handovers[0].from_name).toBe('Reena, demo attendant');
   });
 
   it('will not end the plan owner', async () => {
@@ -195,7 +195,7 @@ describe('continuity when the attendant changes', () => {
     const today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
     const day = await family.get(`/api/plans/${planId}/days/${today}`);
     expect(day.status).toBe(200);
-    expect(day.body.shifts[0].attendant_name).toBe('Reena Kumari');
+    expect(day.body.shifts[0].attendant_name).toBe('Reena, demo attendant');
   });
 });
 

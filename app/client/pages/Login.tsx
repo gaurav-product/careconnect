@@ -4,6 +4,7 @@ import { AuthShell } from '../components/AppShell';
 import { Button, Card, Field } from '../components/ui';
 import { api, RequestError } from '../lib/api';
 import { useAuth, type SessionUser } from '../lib/auth';
+import { DEMO_LOGIN } from '../../shared/demo';
 
 export default function Login() {
   const { setUser } = useAuth();
@@ -34,7 +35,7 @@ export default function Login() {
   }
 
   function fillDemo(kind: 'family' | 'attendant') {
-    setPhone(kind === 'family' ? '9810012345' : '9810055555');
+    setPhone(DEMO_LOGIN[kind]);
     setPassword('demo1234');
     setError(null);
   }

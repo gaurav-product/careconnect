@@ -141,7 +141,7 @@ export function AlertCard({
               value={note}
               maxLength={300}
               onChange={(e) => setNote(e.target.value)}
-              placeholder="e.g. Called Dr Menon, he added an antibiotic and wants a dressing change tomorrow."
+              placeholder="e.g. Called Dr. Demo, he added an antibiotic and wants a dressing change tomorrow."
             />
           )}
         </Field>

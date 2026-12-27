@@ -19,7 +19,9 @@ import { familyRouter } from '../server/routes/family';
 import { resetRateLimits } from '../server/rateLimit';
 import { istDate } from '../server/util';
 
-const KEY = 'careconnect-demo-v1';
+const KEY = 'careconnect-demo-v2';
+/** The first demo's saved copy, with its earlier names and numbers: removed on the next visit. */
+const OLD_KEY = 'careconnect-demo-v1';
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 interface Saved { day: string; db: string; cookies: Record<string, string> }
 
@@ -94,6 +96,7 @@ export async function startDemo(opts: { storage?: Store; locateWasm?: (file: str
     }
   }
 
+  storage?.removeItem(OLD_KEY);
   if (!load()) seedFresh();
 
   return {

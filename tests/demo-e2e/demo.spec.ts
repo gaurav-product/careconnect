@@ -19,7 +19,7 @@ test('the family member opens the seeded episode, without a server', async ({ pa
   const errors = watchErrors(page);
   await signIn(page, 'Family (Ananya)');
   await expect(page).toHaveURL(/\/careconnect\/#\/plans$/);
-  await page.getByRole('link', { name: /Ramesh Iyer/ }).first().click();
+  await page.getByRole('link', { name: /Ramesh, demo patient/ }).first().click();
   await expect(page.getByText(/Day 9 of 30/i).first()).toBeVisible();
   expect(await noSideScroll(page)).toBeLessThanOrEqual(0);
   // a deep link (a #/ address) opens the same screen on reload, on any static host
@@ -34,6 +34,9 @@ test('the attendant logs a task; it is kept after a reload, and Reset demo bring
   await expect(page).toHaveURL(/\/careconnect\/#\/duty$/);
   const start = page.getByRole('button', { name: /Start my shift/ });
   if (await start.isVisible().catch(() => false)) await start.click();
+  // the emergency number belongs to nobody, so a tap can't start a call
+  await expect(page.getByText('0000000002 (demo number, no call)')).toBeVisible();
+  await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
   const done = page.getByRole('button', { name: /^Done · हो गया/ });
   const before = await done.count();
   expect(before).toBeGreaterThan(0);

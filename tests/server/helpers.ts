@@ -37,11 +37,11 @@ export async function signUp(
 }
 
 export const samplePlan = {
-  patient_name: 'Ramesh Iyer',
+  patient_name: 'Ramesh, demo patient',
   patient_age: 74,
   patient_sex: 'male',
   city: 'New Delhi',
-  hospital: 'Max Saket',
+  hospital: 'Example Hospital (demo)',
   template_id: 'ortho',
   procedure: 'Right hip replacement',
   discharge_date: new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10),

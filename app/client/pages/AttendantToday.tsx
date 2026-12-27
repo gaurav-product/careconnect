@@ -7,6 +7,7 @@ import { api, RequestError } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { readingValue, timeLabel } from '../lib/format';
 import { trackEvent } from '../lib/analytics';
+import { isDemoPhone } from '../../shared/demo';
 import { VITAL_META, type CarePlan, type RedFlag, type VitalCheck } from '../../shared/types';
 
 interface TodayView {
@@ -39,6 +40,19 @@ function Bi({ en, hi }: { en: string; hi: string }) {
       <span className="block font-medium leading-tight">{en}</span>
       {hi && hi !== en && <span className="block text-sm text-ink-soft">{hi}</span>}
     </span>
+  );
+}
+
+/** One tap calls the family. A demo number belongs to nobody, so it is only shown. */
+function EmergencyContact({ name, phone }: { name: string; phone: string }) {
+  const look = 'flex items-center justify-between rounded-xl border border-alert-100 bg-alert-50 px-4 py-3 text-sm font-semibold text-alert-600';
+  const words = `Emergency · आपातकाल: call ${name}`;
+  if (isDemoPhone(phone)) return <p className={look}>{words} · {phone} (demo number, no call)</p>;
+  return (
+    <a href={`tel:${phone}`} className={look}>
+      <span>{words}</span>
+      <span aria-hidden="true">→</span>
+    </a>
   );
 }
 
@@ -253,13 +267,7 @@ export default function AttendantToday() {
 
       <main className="mx-auto max-w-lg space-y-4 px-4 pt-4">
         {data.plan.emergency_contact_phone && (
-          <a
-            href={`tel:${data.plan.emergency_contact_phone}`}
-            className="flex items-center justify-between rounded-xl border border-alert-100 bg-alert-50 px-4 py-3 text-sm font-semibold text-alert-600"
-          >
-            <span>Emergency · आपातकाल: call {data.plan.emergency_contact_name || 'family'}</span>
-            <span aria-hidden="true">→</span>
-          </a>
+          <EmergencyContact name={data.plan.emergency_contact_name || 'family'} phone={data.plan.emergency_contact_phone} />
         )}
 
         {unsaved && (

@@ -11,7 +11,7 @@ survives them leaving.
 **No users yet · Two hypotheses unvalidated · Nothing here claims traction**
 
 `React 19` · `TypeScript` · `Express 5` · `SQLite` · `Tailwind` · `Vitest` · `Playwright`
-· **151 automated checks** · **0 accessibility issues**
+· **156 automated checks** · **0 accessibility issues**
 
 [Case study](docs/09-portfolio/case-study.md) · [Decision log](docs/05-decisions/decision-log.md) ·
 [What's validated](docs/07-validation/validation-plan.md) · [Run it locally](#run-it-locally)
@@ -222,7 +222,7 @@ which builds it from this repository with `DEMO_BASE=/portfolio/live/careconnect
 | `npm run dev` | Dev servers — API on :4000, web on :5173 |
 | `npm run build` | Client bundle + server type check |
 | `npm start` | Production — one process on :4000 |
-| `npm test` | 79 unit and integration tests |
+| `npm test` | 84 unit and integration tests |
 | `npm run test:e2e` | 72 end-to-end journeys (needs `CHROMIUM_PATH` if Chromium is preinstalled) |
 | `npm run audit:a11y` | Accessibility sweep against the running app |
 | `npm run audit:consistency` | Documentation consistency audit |
@@ -236,8 +236,8 @@ Open **http://localhost:5173** and use the demo buttons on the sign-in screen, o
 
 | Role | Mobile | Password | What you see |
 | --- | --- | --- | --- |
-| Family (Ananya, daughter in Bengaluru) | `9810012345` | `demo1234` | Day 9 of 30, an open alert, the week strip, the handover pack, a correction on day 7 |
-| Attendant (Reena, currently on duty) | `9810055555` | `demo1234` | The shift screen, mid-shift |
+| Family (Ananya, daughter in Bengaluru) | `0000000005` | `demo1234` | Day 9 of 30, an open alert, the week strip, the handover pack, a correction on day 7 |
+| Attendant (Reena, currently on duty) | `0000000004` | `demo1234` | The shift screen, mid-shift |
 
 **The demo journey, end to end** — reproducible in about five minutes:
 
@@ -258,7 +258,7 @@ Documented care days moves · a correction appears in the revision history
 ```
 
 ```bash
-npm test                                            # 79 unit + integration tests
+npm test                                            # 84 unit + integration tests
 CHROMIUM_PATH=$(which chromium) npm run test:e2e    # 72 journeys, phone + tablet + desktop
 CHROMIUM_PATH=$(which chromium) npm run audit:a11y  # accessibility sweep
 npm run build && npm start                          # production: one process on :4000
