@@ -80,8 +80,8 @@ The family cannot dismiss an alert. They can say they have seen it, and they can
 - It stops the alert list becoming a notification tray people clear reflexively.
 - It captures the decision at the moment it is made, in the words of the person who made
   it.
-- It is the artefact that makes the handover pack worth reading: *"Sent a photo to Dr
-  Menon. He added Augmentin and asked for a dressing change tomorrow."*
+- It is the artefact that makes the handover pack worth reading: *"Sent a photo to
+  Dr. Sample. He added Augmentin and asked for a dressing change tomorrow."*
 
 The cost is friction on every alert. That is the right trade for a product whose asset is
 the record.

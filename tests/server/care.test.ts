@@ -129,11 +129,11 @@ describe('escalation', () => {
     expect(ack.body.status).toBe('acknowledged');
     const noNote = await family.post(`/api/alerts/${open.id}/resolve`).send({ note: '' });
     expect(noNote.status).toBe(400);
-    const done = await family.post(`/api/alerts/${open.id}/resolve`).send({ note: 'Spoke to Dr Menon, antibiotic added.' });
+    const done = await family.post(`/api/alerts/${open.id}/resolve`).send({ note: 'Spoke to Dr. Sample, antibiotic added.' });
     expect(done.status).toBe(200);
     const after = (await family.get(`/api/plans/${planId}/alerts`)).body.alerts.find((a: any) => a.id === open.id);
     expect(after.status).toBe('resolved');
-    expect(after.resolution_note).toMatch(/Menon/);
+    expect(after.resolution_note).toMatch(/Dr\. Sample/);
   });
 
   it('will not let an attendant close an alert', async () => {

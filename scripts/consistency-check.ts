@@ -21,7 +21,7 @@ const mdFiles = (dir: string): string[] =>
     return e.name.endsWith('.md') ? [p] : [];
   });
 
-const docs = [...mdFiles(path.join(ROOT, 'docs')), path.join(ROOT, 'README.md'), path.join(ROOT, 'CHANGELOG.md')];
+const docs = [...mdFiles(path.join(ROOT, 'docs')), path.join(ROOT, 'README.md'), path.join(ROOT, 'PUSH-TO-GITHUB.md'), path.join(ROOT, 'CHANGELOG.md')];
 const rel = (p: string) => path.relative(ROOT, p);
 
 /* 1 — abandoned vocabulary must never reappear as a live claim ------------- */
@@ -82,10 +82,15 @@ for (const file of docs) {
       problems.push(`${rel(file)}  says ${m[1]} unit/integration tests; actual is ${counts.unitTests}`);
     }
   }
-  for (const m of text.matchAll(/(\d+)\s+end-to-end journeys/g)) {
+  for (const m of text.matchAll(/(\d+)\s+end-to-end (?:journeys|tests)/g)) {
     if (Number(m[1]) !== counts.e2e) {
       problems.push(`${rel(file)}  says ${m[1]} end-to-end journeys; actual is ${counts.e2e}`);
     }
+  }
+  // the comments beside the commands ("npm test  # 86 tests") are read by people too
+  for (const m of text.matchAll(/npm (test|run test:e2e)\b[^\n]*#\s*(\d+)/g)) {
+    const actual = m[1] === 'test' ? counts.unitTests : counts.e2e;
+    if (Number(m[2]) !== actual) problems.push(`${rel(file)}  "npm ${m[1]}" says ${m[2]}; actual is ${actual}`);
   }
   for (const m of text.matchAll(/(\d+)\s+automated checks/g)) {
     const total = counts.unitTests + counts.e2e;

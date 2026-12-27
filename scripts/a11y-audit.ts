@@ -104,12 +104,12 @@ const AUDIT = `() => {
 
 const PAGES: Array<{ name: string; phone: string; path: string; mobile: boolean }> = [
   { name: 'sign-in', phone: '', path: '/login', mobile: false },
-  { name: 'family-today', phone: '9810012345', path: '', mobile: false },
-  { name: 'family-day', phone: '9810012345', path: 'day', mobile: false },
-  { name: 'family-handover', phone: '9810012345', path: 'handover', mobile: false },
-  { name: 'family-insights', phone: '9810012345', path: 'insights', mobile: false },
-  { name: 'family-plan', phone: '9810012345', path: 'plan', mobile: false },
-  { name: 'attendant-duty', phone: '9810055555', path: 'duty', mobile: true }
+  { name: 'family-today', phone: '0000000005', path: '', mobile: false },
+  { name: 'family-day', phone: '0000000005', path: 'day', mobile: false },
+  { name: 'family-handover', phone: '0000000005', path: 'handover', mobile: false },
+  { name: 'family-insights', phone: '0000000005', path: 'insights', mobile: false },
+  { name: 'family-plan', phone: '0000000005', path: 'plan', mobile: false },
+  { name: 'attendant-duty', phone: '0000000004', path: 'duty', mobile: true }
 ];
 
 async function main() {

@@ -87,6 +87,14 @@ describe('attendants and invites', () => {
     expect(reuse.status).toBe(409);
   });
 
+  it('takes a demo number for an attendant, and no other number outside the 6 to 9 rule', async () => {
+    const plan = (await family.post('/api/plans').send(samplePlan)).body.plan_id;
+    const invite = async (phone: string) => (await family.post(`/api/plans/${plan}/members`).send({ display_name: 'Sunita Devi', phone })).status;
+    expect(await invite('0000000003')).toBe(201);
+    expect(await invite('0000000006')).toBe(400);
+    expect(await invite('5810000001')).toBe(400);
+  });
+
   it('rejects an unknown invite code with a human message', async () => {
     const attendant = await signUp(ctx.app, { name: 'Nobody', phone: '9810000015', role: 'attendant' });
     const res = await attendant.post('/api/invites/accept').send({ code: 'ZZZZZZ' });

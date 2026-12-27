@@ -41,7 +41,7 @@ export const samplePlan = {
   patient_age: 74,
   patient_sex: 'male',
   city: 'New Delhi',
-  hospital: 'Max Saket',
+  hospital: 'Sample City Hospital',
   template_id: 'ortho',
   procedure: 'Right hip replacement',
   discharge_date: new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10),

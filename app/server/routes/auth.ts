@@ -5,14 +5,17 @@ import { clearSession, hashPassword, issueSession, readSession, requireAuth, ver
 import { badRequest, conflict, unauthorized } from '../errors.js';
 import { newId, nowIso } from '../util.js';
 import { track } from '../services/events.js';
+import { isDemoPhone } from '../../shared/demo.js';
 import { assertNotRateLimited, clearFailures, recordFailure } from '../rateLimit.js';
 
 export const authRouter = Router();
 
-const phone = z
-  .string()
-  .trim()
-  .regex(/^[6-9]\d{9}$/, 'Enter a 10-digit Indian mobile number.');
+const MOBILE = /^[6-9]\d{9}$/;
+const MOBILE_ERROR = 'Enter a 10-digit Indian mobile number.';
+const phone = z.string().trim().regex(MOBILE, MOBILE_ERROR);
+
+// Demo accounts exist only where the demo episode was seeded. Nobody can register one.
+const signInPhone = z.string().trim().refine((v) => MOBILE.test(v) || isDemoPhone(v), MOBILE_ERROR);
 
 const registerSchema = z.object({
   name: z.string().trim().min(2, 'Please enter your name.').max(60),
@@ -42,7 +45,7 @@ authRouter.post('/register', (req, res) => {
 });
 
 authRouter.post('/login', (req, res) => {
-  const parsed = z.object({ phone, password: z.string().min(1) }).safeParse(req.body);
+  const parsed = z.object({ phone: signInPhone, password: z.string().min(1) }).safeParse(req.body);
   if (!parsed.success) throw badRequest('Enter your mobile number and password.', parsed.error.flatten().fieldErrors);
   const key = limitKey(req);
   assertNotRateLimited(key);

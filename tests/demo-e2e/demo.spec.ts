@@ -10,7 +10,7 @@ const noSideScroll = (page: Page) => page.evaluate(() => document.documentElemen
 
 async function signIn(page: Page, who: 'Family (Ananya)' | 'Attendant (Reena)') {
   await page.goto('/careconnect/');
-  await expect(page.getByRole('note', { name: 'About this demo' })).toContainText('fictional patient');
+  await expect(page.getByRole('note', { name: 'About this demo' })).toContainText('Demo data. All people and places are invented.');
   await page.getByRole('button', { name: who }).click();
   await page.getByRole('button', { name: /^Sign in/ }).click();
 }
@@ -34,6 +34,9 @@ test('the attendant logs a task; it is kept after a reload, and Reset demo bring
   await expect(page).toHaveURL(/\/careconnect\/#\/duty$/);
   const start = page.getByRole('button', { name: /Start my shift/ });
   if (await start.isVisible().catch(() => false)) await start.click();
+  // the emergency number belongs to nobody, so a tap can't start a call
+  await expect(page.getByText('0000000002 (demo number, no call)')).toBeVisible();
+  await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
   const done = page.getByRole('button', { name: /^Done · हो गया/ });
   const before = await done.count();
   expect(before).toBeGreaterThan(0);

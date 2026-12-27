@@ -179,7 +179,7 @@ test.describe('the attendant screen holds up at real phone widths', () => {
       const page = await ctx.newPage();
 
       await page.goto('/login');
-      await page.getByLabel('Mobile number').fill('9810055555');
+      await page.getByLabel('Mobile number').fill('0000000004');
       await page.getByLabel('Password').fill('demo1234');
       await page.getByRole('button', { name: 'Sign in' }).click();
       await page.waitForLoadState('networkidle');

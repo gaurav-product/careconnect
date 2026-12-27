@@ -3,6 +3,19 @@
 All notable changes to CareConnect. This is a portfolio project, so entries record
 *product* decisions alongside code.
 
+## [Unreleased]
+
+### Changed: demo data is clearly invented
+- The demo episode no longer names a real hospital, agency or doctor. They are now Sample City
+  Hospital, Sample Home Care and Dr. Sample (Orthopaedics).
+- The demo says "Demo data. All people and places are invented." on every screen, and so does the
+  sign-in page.
+- The five demo phone numbers start with 0000, so nobody can own them. Only these exact numbers are
+  allowed; every other number must still start with 6 to 9. Nobody can register one, and the
+  attendant's emergency button shows a demo number without calling it.
+- A copy of an earlier demo saved in a visitor's browser is removed on the next visit.
+- All 18 screenshots were taken again. A test fails if an old name or a real-looking number returns.
+
 ## [1.0.0] — 2026-09-17
 
 Final delivery pass: coverage for every required workflow, a repository organised for
